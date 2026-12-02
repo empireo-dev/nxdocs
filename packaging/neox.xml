@@ -1,0 +1,188 @@
+<ppg3d>
+	<packages>
+		<package name="python3" />
+	</packages>
+	<client
+		ResourceRoot		= '.\res'
+		FixedLogicRate		= 'False'
+		LimitDisplayRate	= 'True'
+		CAFrameInterval 	= '2'
+		DumpType			= '0'
+		DumpPath			= 'dumps'
+		ShowDumpDlg			= 'False'
+		ShowLogWindow		= 'True'
+		UseCADisplayLink	= 'True'
+		WindowAutoSize		= 'True'
+		WindowClientWidth 	= '1600'
+		WindowClientHeight 	= '720'
+		EnableMaxSize		= 'True'
+		EnableResize	 = 'False'
+		PCFixedLogicRate = 'False'
+		
+		TraceWatchPort = "31988"
+		TraceProfilePython="True"
+		MemoryRecordMode = '0'
+		MemoryRecordModeVram = '0'
+		MemoryRecordModePython = '0'
+		MemoryTraceDepth = '10'
+		MemoryTraceDepthVram = '8'
+		MemoryTraceDepthPython = '6'
+		>
+	</client>
+
+	<python 
+		Optimize="True" 
+		ThreadEnable="True"
+		>
+	</python>
+
+	<render
+		ShowSceneResourcesTime = 'False'
+		UseD3D11 = 'True'
+		UseMetal = 'False'
+		MaxPointLight	= '8'
+		EnableRenderThread = 'True'
+		EnableDeviceThread = 'True'
+		EnableThreadedGPURes = 'False'
+		EnableShadowMap = 'True'
+		UseNewShadow = 'True'
+		EnableDepthShadow = 'True'
+		UseSoftShadow = 'True'
+		UseCSM = 'True'
+		UsePreZ = 'False'
+		EnableCSMCache = 'False'
+		EnableDeviceDebugLayer = 'False'
+
+		RebuildCacheOnStart='False'
+		UseShaderCache = 'False'
+		BinaryCacheEnableV2 = 'False'
+		ExportShaderCache = 'True'
+		RecheckShaderCache = 'True'
+		EffectCacheEnable = 'True'
+		EnableSaveNFXO = 'True'
+		EnableNFXOJSON = 'False'
+		UseGLHook = 'True'
+		IosEnableAsyncShaderCompileV2 = 'True'
+		AndroidEnableAsyncShaderCompileV2 = 'True'
+		EnableAsyncShaderCompileV2 = 'True'
+		>
+	</render>
+
+	<!--MergeSprite目录下不得包含序列帧图片（序列帧应打包为图集），不然帧率下降严重-->
+	<cocosui
+		EnableBatchOptimize = 'True'
+        LoadSeparateAlphaFile = 'False'
+		UseScissorOverStencil = 'False'
+		LogLevel = "30"
+		ScalableMalloc = 'False'
+		TextureThreadNum = "0"
+		AdditionalKerning = "0"
+		AddLineSpacing = "0"
+		EnableLazyImage = 'False'
+		EnableLazyPlist = 'False'
+		>
+		<!--AdditionalKerning字距  AddLineSpacing行距-->
+<!-- 		<MergeSprite 
+			Enabled="True" 
+			RegexDebug="True"
+			>
+			<Group
+				Name="battle_ui_res" 
+				Regex="((ui/battle_panel_res/.*)|(image/skill_card_small/.*)|(image/skill_card_bg/.*)|(image/attr_icon/.*)|(image/qte_icon/.*)|(ui/battle_card_template/resource/.*))" 
+				TextureSize="2048" 
+				Algorithm="Lines_Generic" 
+				PackingTextureLimit="1" 
+				Format_PC="ETC1 separate compressed alpha" 
+				Format_iOS="PVRTC1_4bpp_RGB separate compressed alpha"
+				Format_Android="ETC1 separate compressed alpha"
+				>
+			</Group>
+		</MergeSprite> -->
+	</cocosui>
+
+	<world
+		GpuSkinningEnable = 'False' 
+		EnableShadowMap = 'True'
+		EnableDepthShadow = 'True'
+		MergeStaticModel = 'True'
+		EnableSfxAsyncUpdate = 'False'
+		SubMeshBatching = 'False'
+		HardwareInstancing = 'True'
+		ShaderInstancing = 'True'
+		MaxShaderInstancingBatchSize = '30'
+		EnableVegetation = 'True'
+		EnableAnimationThread = 'True'
+		EnableAnimationAsyncLoading = 'True'
+		LoadAllRenderConditionObj = 'False'
+		>
+	</world>
+
+    <!-- neox engine version check-->
+    <neox_check version="PC"/>
+
+	<log
+		FileName = "%WORKDIR%\log_0.txt"
+		OldFileName = "%WORKDIR%\log_old_%ROTATE%.txt"
+		>
+	</log>
+
+	<profiling
+		MemoryMonitor = 'False'
+		PerfSystem = 'False'
+		>
+	</profiling>
+	
+	<filesystems all_npk_list_file="resdb">
+		<filesystem name='res'>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc_low' depth = '0'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\gray_res' depth = '0'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res4' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res3' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res2' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_silent1' depth = '4'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc_dress' depth = '3'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc_scene' depth = '3'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc_y2' depth = '3'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc_patch' depth = '3'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_dlc' depth = '3'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_silent3_patch' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_silent3' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_silent_patch' depth = '2'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\res_silent' depth = '2'/>
+			<loader name='npk' opener='sys' root='%WORK_DIR%\res' depth = '2'/>
+			<loader name='npk' opener='sys' root='%WORK_DIR%\res2' depth = '2'/>
+			<loader name='npk' opener='sys' root='%WORK_DIR%\res3' depth = '2'/>
+			<loader name='npk' opener='sys' root='%WORK_DIR%\res4' depth = '2'/>
+			<loader name='npk' opener='asset' root='res' depth = '2'/>
+			<loader name="cloud" opener="sys" root="%DOC_DIR%\res\cloud_thd"/>
+			<loader name='discrete' opener='sys' root='%DOC_DIR%\res' depth = '0'/>
+			<loader name='discrete' opener='sys' root='%DOC_DIR%\res_silent' depth = '0'/>
+			<loader name='discrete' opener='sys' root='%WORK_DIR%\res' depth = '0'/>
+		</filesystem>
+		<filesystem name='script'>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\gray_script_patch' depth = '0'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\gray_script' depth = '0'/>
+			<loader name='discrete' opener='sys' root='%DOC_DIR%\script' depth = '0'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\script_patch' depth = '0'/>
+			<loader name='npk' opener='sys' root='%DOC_DIR%\script' depth = '0'/>
+			<loader name='discrete' opener='sys' root='%WORK_DIR%\script' depth = '0'/>
+			<loader name='npk' opener='sys' root='%WORK_DIR%\script' depth = '0'/>
+			<loader name='npk' opener='asset' root='script' depth = '0'/>
+		</filesystem>
+	</filesystems>
+
+	<wwise
+		DefaultPoolSize='40'
+		DefaultPoolRatioThreshold='0.9'
+		EngineDefaultPoolSize='6'
+		EngineDefaultPoolRatioThreshold='0.9'
+		CommunicationPoolSize='2'
+	>
+	</wwise>
+	
+	<restart
+		version="7"
+	>
+	</restart>
+</ppg3d>

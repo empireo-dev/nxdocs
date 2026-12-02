@@ -27,7 +27,7 @@ order:
 2. **Mask** — XOR the **first 128 bytes** (of the reversed string) with the
    constant **`0x9A`**; leave the rest untouched.
 3. **Compress** with **zlib**.
-4. **Encrypt** with the **`rotor`** cipher (§3) under the game key (§4).
+4. **Encrypt** with the **`rotor`** cipher (§4) under the game key (§5).
 
 The result is stored as an entry in `script.npk`.
 
@@ -48,7 +48,31 @@ The reverse + `0x9A` mask add nothing cryptographically — they are light
 obfuscation to stop a casual `zlib`/`marshal` scan from recognising the payload.
 The real work is the rotor cipher.
 
-## 3. The rotor cipher
+## 3. The entry's name and path
+
+Each stored script is a NeoX script file with the extension **`.nxs`**. That
+extension is part of the entry's identity, not a label a tool is free to choose:
+the engine's bootstrap importer (`NpkImporter`, in the unwrapped bootstrap
+`redirect.nxs`) turns a module name into an entry path and appends `.nxs` before
+asking the filesystem for it:
+
+- module `a.b.c` → **`a/b/c.nxs`**
+- package `a.b` → **`a/b/__init__.nxs`**
+
+An extracted entry is therefore correctly named `<path>.nxs`; naming it
+`<path>.enc` is a misnomer — the engine never uses that extension.
+
+**The path is the name; the bytes are not.** A wrapped `.nxs` payload carries no
+path of its own. An entry is identified solely by the **hash of this path**,
+taken relative to the script mount root. The importer forms the path with `/`
+separators; the native filesystem normalises it (UTF-8, `\` separators, original
+case, including the `.nxs` suffix) and hashes it with MurmurHash3 — the same
+content-addressing every NXPK entry uses; see [NPK resource archives](../npk.md)
+§2. Scripts are **not** listed in `resdb`, so these names cannot be recovered
+from the manifest: a script entry appears unnamed, identified only by its id,
+until the `<path>.nxs` name is supplied.
+
+## 4. The rotor cipher
 
 `rotor` is Andrew Kuchling's old Enigma-style rotor machine. It shipped with
 CPython 2 until it was removed in 2.4; **NeoX re-added it** to its embedded Python
@@ -81,7 +105,7 @@ so a near-miss implementation still fails — which is a useful correctness sign
 The algorithm was **recovered from the engine binary** (the rotor C functions in
 `launcher.exe`) and cross-checked against the reference `rotor` port in NeoXtractor.
 
-## 4. The key
+## 5. The key
 
 The cipher is standard; the one game-specific secret is the key. It is **297 bytes**,
 assembled from three short string fragments:
@@ -97,7 +121,7 @@ key = dn*4 + (dt + dn + df)*5 + "!#" + dt*7 + df*2 + "*&'"      # 297 bytes
 (The fragments are plain ASCII; the multiplications and the literal `!#` / `*&'`
 separators are exactly the expression the engine uses.)
 
-## 5. Where the key was found
+## 6. Where the key was found
 
 Nothing clever was needed: the three fragments are plain ASCII text, and they were
 found **early, by browsing the strings** in the data — they sit there in the clear.
@@ -108,11 +132,11 @@ be encrypted — it has to run before the decryptor exists — so it is not
 rotor-wrapped and its text reads straight out, the fragments included. How the three
 combine into the 297-byte key is the expression in §4.
 
-## 6. Reference implementation
+## 7. Reference implementation
 
 A self-contained reference decryptor sits beside this document:
 [`decrypt.py`](decrypt.py). In one dependency-free file it implements the rotor
-cipher and key (§3–§4) and the four-step unwrap (§2), exposed as
+cipher and key (§4–§5) and the four-step unwrap (§2), exposed as
 `unwrap(entry_bytes) -> marshal_bytes` plus a small command-line entry point. It is
 processing logic only — the one game-specific value is the key, which can be
 overridden.
