@@ -2,6 +2,8 @@
 
 `asiocore` handles the Windows client's main gateway stream. `AsioGateClient` connects that native channel to the Python entities. The connection flow establishes the state used by both message directions below.
 
+The companion [gateway wire protocol](gateway-wire.md) specifies TCP reconstruction, transform boundaries, byte layouts and operation tables independently of this lifecycle walkthrough.
+
 ## Connection flow
 
 ### 1. Open the transport

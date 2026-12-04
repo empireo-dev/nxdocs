@@ -2,6 +2,8 @@
 
 This is the primary/core messaging system the game network communications rely on. It's first to be established when launching the game.
 
+The [gateway wire protocol](gateway-wire.md) specifies TCP reconstruction, encryption, compression and framing. The [gateway message flow](gateway-flow.md) traces setup and processing through the client methods.
+
 ## Gateway - server connection point
 
 A gateway is a server-side TCP connection point, reached at an IP address and port. It is the main service the client talks to for account login and ordinary game traffic. 
